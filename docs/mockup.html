@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>不動産取引価格ダッシュボード</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    background: #f5f7fa;
+    color: #1f2937;
+    padding: 24px 32px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+  }
+  /* Sidebar */
+  .sidebar {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    height: fit-content;
+  }
+  .filter-group { margin-bottom: 20px; }
+  .filter-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .filter-select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #fff;
+  }
+  .source-badge {
+    margin-top: 16px;
+    padding: 8px 10px;
+    background: #eff6ff;
+    color: #1e40af;
+    border-radius: 6px;
+    font-size: 11px;
+    text-align: center;
+  }
+  /* Main */
+  .main { display: flex; flex-direction: column; gap: 20px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .kpi {
+    background: #fff;
+    border-radius: 8px;
+    padding: 18px 20px;
+    border-left: 3px solid #1a56db;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .kpi-unit {
+    font-size: 13px;
+    color: #6b7280;
+    margin-left: 4px;
+    font-weight: 500;
+  }
+  .card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #374151;
+  }
+  /* Chart: simple horizontal bar */
+  .bar-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 80px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .bar-label { color: #4b5563; }
+  .bar-track { background: #f3f4f6; border-radius: 4px; height: 22px; position: relative; }
+  .bar-fill {
+    background: linear-gradient(90deg, #1a56db, #3b82f6);
+    height: 100%;
+    border-radius: 4px;
+  }
+  .bar-value { text-align: right; color: #1f2937; font-weight: 600; }
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #f9fafb;
+    color: #6b7280;
+    font-weight: 500;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 12px;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .download {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 14px;
+    background: #1a56db;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <h1>🏠 不動産取引価格ダッシュボード</h1>
+  <p class="subtitle">国土交通省 不動産情報ライブラリ | 東京都新宿区西新宿 | 2025年</p>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="filter-group">
+        <div class="filter-label">都道府県</div>
+        <select class="filter-select"><option>東京都</option></select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">市区町村</div>
+        <select class="filter-select"><option>新宿区</option></select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">物件種別</div>
+        <select class="filter-select"><option>すべて</option></select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">取引時期</div>
+        <select class="filter-select"><option>2025年</option></select>
+      </div>
+      <div class="source-badge">📡 API取得データ</div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+      <!-- KPI -->
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">取引件数</div>
+          <div class="kpi-value">8<span class="kpi-unit">件</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">平均取引価格</div>
+          <div class="kpi-value">5.4<span class="kpi-unit">億円</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">中央値（㎡単価）</div>
+          <div class="kpi-value">175<span class="kpi-unit">万円/㎡</span></div>
+        </div>
+      </div>
+
+      <!-- Chart: 地区別平均価格 -->
+      <div class="card">
+        <div class="card-title">最寄駅別 平均取引価格</div>
+        <div class="bar-row">
+          <div class="bar-label">大久保</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+          <div class="bar-value">14.0億円</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">新宿</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+          <div class="bar-value">13.0億円</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">西新宿五丁目</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 22%"></div></div>
+          <div class="bar-value">3.1億円</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">西新宿</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 23%"></div></div>
+          <div class="bar-value">3.2億円</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">初台</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 16%"></div></div>
+          <div class="bar-value">2.2億円</div>
+        </div>
+      </div>
+
+      <!-- Data table -->
+      <div class="card">
+        <div class="card-title">取引データ一覧</div>
+        <table>
+          <thead>
+            <tr>
+              <th>種類</th>
+              <th>最寄駅</th>
+              <th>距離</th>
+              <th>面積</th>
+              <th>建築年</th>
+              <th>取引価格</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>宅地(土地と建物)</td><td>大久保</td><td class="num">3分</td><td class="num">85㎡</td><td>2024年</td><td class="num">14.0億円</td></tr>
+            <tr><td>宅地(土地と建物)</td><td>新宿</td><td class="num">5分</td><td class="num">115㎡</td><td>1991年</td><td class="num">13.0億円</td></tr>
+            <tr><td>宅地(土地と建物)</td><td>新宿</td><td class="num">4分</td><td class="num">200㎡</td><td>2006年</td><td class="num">13.0億円</td></tr>
+            <tr><td>宅地(土地と建物)</td><td>西新宿</td><td class="num">2分</td><td class="num">240㎡</td><td>1986年</td><td class="num">3.2億円</td></tr>
+            <tr><td>宅地(土地)</td><td>西新宿五丁目</td><td class="num">6分</td><td class="num">350㎡</td><td>—</td><td class="num">8.0億円</td></tr>
+            <tr><td>宅地(土地と建物)</td><td>初台</td><td class="num">5分</td><td class="num">160㎡</td><td>1981年</td><td class="num">2.2億円</td></tr>
+          </tbody>
+        </table>
+        <a href="#" class="download">⬇ CSVダウンロード</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
