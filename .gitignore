@@ -23,3 +23,6 @@ Thumbs.db
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 営業素材（Lancersカバー画像等。ローカル保管のみ）
+docs/lancers_portfolio_cover.png
