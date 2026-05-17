@@ -40,19 +40,17 @@
 ├── requirements.txt
 ├── .env.example                 (APIキー設定テンプレート)
 ├── .gitignore
+├── streamlit_app.py             Streamlitダッシュボード（ルート配置でCloud自動検出対応）
 ├── .streamlit/
 │   └── config.toml              (テーマ設定: primaryColor)
 ├── scripts/
-│   ├── fetch_data.py            APIフェッチ + CSV保存
-│   └── dashboard.py             Streamlitダッシュボード
+│   └── fetch_data.py            APIフェッチ + CSV保存（CLIユーティリティ）
 ├── data/
 │   ├── trades.csv               (実行時生成、APIから取得した最新データ)
 │   └── sample/
 │       └── sample_tokyo_2025.csv  (即起動用フォールバック)
 └── docs/
     ├── implementation_plan.md
-    ├── mockup.html              (UIモックアップHTML)
-    ├── dashboard_mockup.png     (UIモックアップ画像)
     ├── dashboard_hero.png       (READMEヒーロー画像)
     └── dashboard_table.png      (READMEテーブル画像)
 ```
@@ -103,7 +101,7 @@ python scripts/fetch_data.py --prefecture 東京都 --from 2024-1 --to 2025-4
 
 ---
 
-## Script 2: `dashboard.py` (Streamlit)
+## Script 2: `streamlit_app.py` (Streamlit)
 
 **画面構成:**
 
@@ -185,10 +183,10 @@ python scripts/fetch_data.py --prefecture 東京都 --from 2024-1 --to 2025-4
 | # | ステップ | 完了条件 | 状態 |
 |---|--------|---------|------|
 | 1 | requirements.txt + .gitignore + .env.example | 設定ファイル整備 | ✅ 完了 |
-| 2 | dashboard.py 実装 | サンプルCSVで起動して全UI表示OK | ✅ 完了 |
-| 3 | APIキー申請 | メールでキー受領 | ✅ 申請済（受領待ち） |
-| 4 | fetch_data.py 実装 | コード完成（実動作確認はAPIキー到着後） | ✅ 完了 |
-| 5 | dashboard.py を実データで再確認 | API取得バッジ表示・件数増加 | ⏳ APIキー到着後 |
+| 2 | streamlit_app.py 実装 | サンプルCSVで起動して全UI表示OK | ✅ 完了 |
+| 3 | APIキー申請 | メールでキー受領 | ✅ 完了 |
+| 4 | fetch_data.py 実装 | コード完成・実APIで動作確認済 | ✅ 完了 |
+| 5 | streamlit_app.py を実データで再確認 | API取得バッジ表示・件数増加（118,573件） | ✅ 完了 |
 | 6 | README.md + スクリーンショット | 第三者が3分で理解できる状態 | ✅ 完了 |
 
 ---
@@ -217,7 +215,7 @@ python scripts/fetch_data.py --prefecture 東京都 --from 2024-1 --to 2025-4
 pip install -r requirements.txt
 
 # 2. サンプルデータでダッシュボード起動（APIキー不要）
-streamlit run scripts/dashboard.py
+streamlit run streamlit_app.py
 # → localhost:8501 で4セクション表示
 # → サイドバー「📄 サンプルデータ」バッジ表示
 
@@ -229,7 +227,7 @@ python scripts/fetch_data.py --prefecture 東京都 --from 2024-1 --to 2025-4
 # → data/trades.csv 生成
 
 # 5. 実データでダッシュボード再起動（または Rerun）
-streamlit run scripts/dashboard.py
+streamlit run streamlit_app.py
 # → 「📡 API取得データ」バッジ表示
 
 # 6. エッジケース
@@ -244,7 +242,7 @@ streamlit run scripts/dashboard.py
 
 - `c:\workspace\freelance\portfolio\02_scraping\requirements.txt`
 - `c:\workspace\freelance\portfolio\02_scraping\scripts\fetch_data.py`
-- `c:\workspace\freelance\portfolio\02_scraping\scripts\dashboard.py`
+- `c:\workspace\freelance\portfolio\02_scraping\streamlit_app.py`
 - `c:\workspace\freelance\portfolio\02_scraping\.env.example`
 - `c:\workspace\freelance\portfolio\02_scraping\.gitignore`
 - `c:\workspace\freelance\portfolio\02_scraping\.streamlit\config.toml`

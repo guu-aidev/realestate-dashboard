@@ -3,7 +3,7 @@
 国土交通省 不動産情報ライブラリAPI のデータを可視化する Streamlit アプリ。
 
 起動:
-    streamlit run scripts/dashboard.py
+    streamlit run streamlit_app.py
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import streamlit as st
 # ─────────────────────────────────────────
 # パス定義
 # ─────────────────────────────────────────
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "trades.csv"
 SAMPLE_DIR = ROOT / "data" / "sample"
 

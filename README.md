@@ -45,7 +45,7 @@ pip install -r requirements.txt
 ### 2-A. サンプルデータで即起動（APIキー不要）
 
 ```powershell
-streamlit run scripts/dashboard.py
+streamlit run streamlit_app.py
 ```
 
 → `http://localhost:8501` でダッシュボードが開きます。サンプルとして東京都2025年の取引データ（10,610件）が同梱されています。
